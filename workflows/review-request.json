@@ -1,0 +1,72 @@
+{
+  "name": "Review Request After Job",
+  "trigger": {
+    "type": "event",
+    "source": "job_completed",
+    "delay": "24h"
+  },
+  "steps": [
+    {
+      "id": "1",
+      "action": "check_eligibility",
+      "rules": [
+        "job_status = completed",
+        "no_complaints_flagged",
+        "no_review_in_last_30_days"
+      ]
+    },
+    {
+      "id": "2",
+      "action": "select_platform",
+      "priority": [
+        "google",
+        "yelp",
+        "facebook"
+      ],
+      "fallback": "google"
+    },
+    {
+      "id": "3",
+      "action": "draft_request",
+      "inputs": [
+        "customer_name",
+        "service_type",
+        "platform"
+      ]
+    },
+    {
+      "id": "4",
+      "action": "owner_approval",
+      "method": "auto_send",
+      "threshold": "always"
+    },
+    {
+      "id": "5",
+      "action": "send_message",
+      "channel": "{{preferred_contact}}"
+    },
+    {
+      "id": "6",
+      "action": "track_request",
+      "table": "review_requests",
+      "fields": [
+        "customer_id",
+        "platform",
+        "sent_at",
+        "status"
+      ]
+    },
+    {
+      "id": "7",
+      "action": "schedule_reminder",
+      "if_no_review": true,
+      "delay": "5_days",
+      "template": "review_reminder"
+    }
+  ],
+  "monitor": {
+    "check_reviews_daily": true,
+    "alert_owner_on_negative": true,
+    "auto_thank_on_positive": true
+  }
+}

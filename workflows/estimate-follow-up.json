@@ -1,0 +1,87 @@
+{
+  "name": "Estimate Follow-Up Sequence",
+  "trigger": {
+    "type": "scheduled",
+    "event": "estimate_sent + 24h",
+    "recurring": true
+  },
+  "steps": [
+    {
+      "id": "1",
+      "action": "check_estimate_status",
+      "filter": "status = 'sent' AND last_follow_up > 24h ago"
+    },
+    {
+      "id": "2",
+      "action": "determine_touch",
+      "rules": [
+        {
+          "day": 2,
+          "template": "estimate_touch_1"
+        },
+        {
+          "day": 5,
+          "template": "estimate_touch_2"
+        },
+        {
+          "day": 10,
+          "template": "estimate_touch_3"
+        },
+        {
+          "day": 21,
+          "template": "estimate_touch_4"
+        },
+        {
+          "day": 45,
+          "template": "estimate_final"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "action": "draft_follow_up",
+      "inputs": [
+        "customer_name",
+        "project_type",
+        "estimate_amount",
+        "days_since_sent"
+      ]
+    },
+    {
+      "id": "4",
+      "action": "owner_approval",
+      "method": "dashboard_queue",
+      "timeout_minutes": 30,
+      "auto_send": false
+    },
+    {
+      "id": "5",
+      "action": "send_message",
+      "channel": "{{customer_preferred}}"
+    },
+    {
+      "id": "6",
+      "action": "log_touch",
+      "table": "estimate_touches",
+      "fields": [
+        "estimate_id",
+        "touch_number",
+        "template_used",
+        "sent_at",
+        "response"
+      ]
+    },
+    {
+      "id": "7",
+      "action": "schedule_next",
+      "if_no_reply": true,
+      "delay": "next_touch_day"
+    }
+  ],
+  "stop_conditions": [
+    "customer_replied",
+    "estimate_status_changed",
+    "max_touches_reached",
+    "customer_opted_out"
+  ]
+}

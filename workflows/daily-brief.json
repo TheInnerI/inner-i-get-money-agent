@@ -1,0 +1,93 @@
+{
+  "name": "Daily Owner Brief",
+  "trigger": {
+    "type": "cron",
+    "schedule": "0 7 * * *",
+    "timezone": "{{business_timezone}}"
+  },
+  "steps": [
+    {
+      "id": "1",
+      "action": "aggregate_leads",
+      "period": "last_24h",
+      "metrics": [
+        "new",
+        "recovered",
+        "awaiting_reply",
+        "qualified"
+      ]
+    },
+    {
+      "id": "2",
+      "action": "aggregate_estimates",
+      "metrics": [
+        "sent",
+        "pending",
+        "won",
+        "lost",
+        "at_risk_value"
+      ]
+    },
+    {
+      "id": "3",
+      "action": "aggregate_reviews",
+      "metrics": [
+        "requested",
+        "received",
+        "avg_rating"
+      ]
+    },
+    {
+      "id": "4",
+      "action": "aggregate_reactivation",
+      "metrics": [
+        "contacted",
+        "replied",
+        "booked"
+      ]
+    },
+    {
+      "id": "5",
+      "action": "identify_urgent",
+      "flags": [
+        "emergency_lead",
+        "negative_review",
+        "estimate_day_5_followup"
+      ]
+    },
+    {
+      "id": "6",
+      "action": "compile_brief",
+      "template": "owner_brief_email",
+      "include": [
+        "summary",
+        "urgent",
+        "opportunities",
+        "commands"
+      ]
+    },
+    {
+      "id": "7",
+      "action": "send_brief",
+      "channel": "email",
+      "to": "{{owner_email}}"
+    },
+    {
+      "id": "8",
+      "action": "send_text_summary",
+      "channel": "sms",
+      "to": "{{owner_phone}}",
+      "if_enabled": true
+    },
+    {
+      "id": "9",
+      "action": "log_brief",
+      "table": "daily_briefs",
+      "fields": [
+        "date",
+        "metrics_json",
+        "sent_at"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inner I Get Money Agent</title>
+<style>
+:root{--bg:#0a0a0f;--card:#111118;--border:#1e1e2e;--accent:#00d4aa;--accent2:#7c3aed;--text:#e2e8f0;--muted:#94a3b8;--danger:#ef4444;--warn:#f59e0b;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;}
+body{background:var(--bg);color:var(--text);min-height:100vh;}
+header{background:linear-gradient(135deg,var(--accent),var(--accent2));padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;}
+header h1{font-size:1.4rem;font-weight:800;letter-spacing:-0.5px;}
+header .tagline{font-size:0.85rem;opacity:0.9;}
+nav{background:var(--card);border-bottom:1px solid var(--border);display:flex;gap:0;}
+nav button{flex:1;padding:0.9rem;background:none;border:none;color:var(--muted);cursor:pointer;font-weight:600;font-size:0.9rem;border-bottom:3px solid transparent;transition:0.2s;}
+nav button:hover{color:var(--text);}
+nav button.active{color:var(--accent);border-bottom-color:var(--accent);}
+main{padding:1.5rem 2rem;max-width:1400px;margin:0 auto;}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center;transition:0.2s;}
+.stat-card:hover{border-color:var(--accent);}
+.stat-card h3{font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:0.5rem;}
+.stat-card .number{font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.stat-card .change{font-size:0.8rem;color:var(--accent);margin-top:0.3rem;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;margin-bottom:1.2rem;}
+.card h2{font-size:1.1rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;}
+.card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;}
+.lead-row{display:flex;justify-content:space-between;align-items:center;padding:0.8rem 0;border-bottom:1px solid var(--border);}
+.lead-row:last-child{border-bottom:none;}
+.lead-info{display:flex;flex-direction:column;gap:0.2rem;}
+.lead-name{font-weight:600;font-size:0.95rem;}
+.lead-meta{font-size:0.8rem;color:var(--muted);}
+.lead-badge{font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:20px;font-weight:700;text-transform:uppercase;}
+.badge-new{background:rgba(0,212,170,0.15);color:var(--accent);}
+.badge-urgent{background:rgba(239,68,68,0.15);color:var(--danger);}
+.badge-followup{background:rgba(245,158,11,0.15);color:var(--warn);}
+.badge-pending{background:rgba(124,58,237,0.15);color:var(--accent2);}
+.btn{padding:0.5rem 1rem;border-radius:8px;border:none;font-weight:600;cursor:pointer;font-size:0.85rem;transition:0.2s;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;}
+.btn-primary:hover{opacity:0.9;}
+.btn-outline{background:none;border:1px solid var(--border);color:var(--text);}
+.btn-outline:hover{border-color:var(--accent);}
+.btn-danger{background:rgba(239,68,68,0.15);color:var(--danger);border:1px solid var(--danger);}
+.actions{display:flex;gap:0.5rem;}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+.brief-box{background:linear-gradient(135deg,rgba(0,212,170,0.1),rgba(124,58,237,0.1));border:1px solid var(--border);border-radius:12px;padding:1.2rem;margin-bottom:1.5rem;}
+.brief-box h3{color:var(--accent);margin-bottom:0.5rem;font-size:1rem;}
+.brief-item{padding:0.4rem 0;font-size:0.9rem;display:flex;gap:0.6rem;align-items:center;}
+.brief-item span{opacity:0.6;width:120px;flex-shrink:0;}
+.hidden{display:none;}
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:0.8rem;border-top:1px solid var(--border);margin-top:2rem;}
+a{color:var(--accent);text-decoration:none;}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Inner I Get Money Agent</h1>
+    <div class="tagline">Recover the jobs you already paid to attract.</div>
+  </div>
+  <div style="text-align:right;">
+    <div style="font-size:0.8rem;opacity:0.8;">Business</div>
+    <div style="font-weight:700;">[Your Business]</div>
+  </div>
+</header>
+<nav>
+  <button class="active" onclick="showTab('dashboard')">Dashboard</button>
+  <button onclick="showTab('leads')">Leads</button>
+  <button onclick="showTab('messages')">Messages</button>
+  <button onclick="showTab('estimates')">Estimates</button>
+  <button onclick="showTab('brief')">Daily Brief</button>
+  <button onclick="showTab('settings')">Settings</button>
+</nav>
+
+<main>
+<!-- DASHBOARD -->
+<div id="dashboard" class="tab-content active">
+  <div class="stats">
+    <div class="stat-card"><h3>New Leads Today</h3><div class="number" id="stat-new">0</div><div class="change">+3 vs yesterday</div></div>
+    <div class="stat-card"><h3>Missed Calls Recovered</h3><div class="number" id="stat-calls">0</div><div class="change">All caught</div></div>
+    <div class="stat-card"><h3>Estimates Pending</h3><div class="number" id="stat-estimates">0</div><div class="change">$<span id="stat-risk">0</span> at risk</div></div>
+    <div class="stat-card"><h3>Reviews This Week</h3><div class="number" id="stat-reviews">0</div><div class="change">Avg 4.8 stars</div></div>
+    <div class="stat-card"><h3>Revenue Recovered</h3><div class="number" id="stat-revenue">$0</div><div class="change">This month</div></div>
+  </div>
+  <div class="brief-box">
+    <h3>Today's Action Items</h3>
+    <div id="action-items"><div class="brief-item">Loading...</div></div>
+  </div>
+</div>
+
+<!-- LEADS -->
+<div id="leads" class="tab-content">
+  <div class="card">
+    <h2><span class="dot"></span> Pending Leads</h2>
+    <div id="leads-list"><div class="lead-row"><div class="lead-info"><div class="lead-name">Loading...</div></div></div></div>
+  </div>
+</div>
+
+<!-- MESSAGES -->
+<div id="messages" class="tab-content">
+  <div class="card">
+    <h2><span class="dot"></span> Messages Awaiting Approval</h2>
+    <div id="messages-list"><div class="lead-row"><div class="lead-info"><div class="lead-name">Loading...</div></div></div></div>
+  </div>
+</div>
+
+<!-- ESTIMATES -->
+<div id="estimates" class="tab-content">
+  <div class="card">
+    <h2><span class="dot"></span> Estimates Needing Follow-Up</h2>
+    <div id="estimates-list"><div class="lead-row"><div class="lead-info"><div class="lead-name">Loading...</div></div></div></div>
+  </div>
+</div>
+
+<!-- DAILY BRIEF -->
+<div id="brief" class="tab-content">
+  <div class="card">
+    <h2><span class="dot"></span> Daily Money Brief</h2>
+    <div id="brief-content" style="white-space:pre-wrap;font-size:0.9rem;line-height:1.7;">Loading brief...</div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="tab-content">
+  <div class="card">
+    <h2><span class="dot"></span> Business Settings</h2>
+    <div class="lead-row"><span>Business Name</span><input type="text" class="btn btn-outline" style="width:300px;text-align:left;" value="Your Business Name" id="setting-name"></div>
+    <div class="lead-row"><span>Industry</span>
+      <select class="btn btn-outline" style="width:300px;" id="setting-industry">
+        <option>Plumbing</option><option>Painting</option><option>Roofing</option><option>HVAC</option><option>Contracting</option><option>Real Estate</option><option>Landscaping</option>
+      </select>
+    </div>
+    <div class="lead-row"><span>Twilio Number</span><input type="text" class="btn btn-outline" style="width:300px;" value="+1..." id="setting-twilio"></div>
+    <div class="lead-row"><span>Owner Phone</span><input type="text" class="btn btn-outline" style="width:300px;" value="+1..." id="setting-owner"></div>
+    <div class="lead-row"><span>Auto-send Emergency</span><label class="btn btn-outline"><input type="checkbox" checked> Enabled</label></div>
+    <div class="lead-row"><span></span><button class="btn btn-primary" onclick="saveSettings()">Save Settings</button></div>
+  </div>
+</div>
+</main>
+
+<footer>
+Inner I Network — Get Money Agent v1.0.0<br>
+<a href="mailto:i@innerinetcompany.com">i@innerinetcompany.com</a> | <a href="https://proofofawareness.org">proofofawareness.org</a>
+</footer>
+
+<script>
+function showTab(id){
+  document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(e=>e.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  if(id==='leads') loadLeads();
+  if(id==='messages') loadMessages();
+  if(id==='estimates') loadEstimates();
+  if(id==='brief') loadBrief();
+}
+
+async function loadLeads(){
+  try{
+    const res=await fetch('/api/leads');
+    const data=await res.json();
+    const el=document.getElementById('leads-list');
+    if(!data.leads||data.leads.length===0){el.innerHTML='<div class="lead-row"><div class="lead-info"><div class="lead-name">No leads yet.</div></div></div>';return;}
+    el.innerHTML=data.leads.map(l=>`
+      <div class="lead-row">
+        <div class="lead-info">
+          <div class="lead-name">${l.Name||l.Phone||'Unknown'}</div>
+          <div class="lead-meta">${l.Source||'unknown'} • ${l.ServiceType||'general'} • Score: ${l.QualificationScore||'?'}/10</div>
+        </div>
+        <div class="actions">
+          <span class="lead-badge badge-${l.Urgency==='emergency'?'urgent':l.Status==='new'?'new':'followup'}">${l.Urgency||l.Status}</span>
+          <button class="btn btn-outline" onclick="alert('Call '+(${l.Phone?'`'+l.Phone+'`':'them'}))">Call</button>
+        </div>
+      </div>
+    `).join('');
+  }catch(e){console.error(e);}
+}
+
+async function loadMessages(){
+  try{
+    const res=await fetch('/api/messages');
+    const data=await res.json();
+    const el=document.getElementById('messages-list');
+    const pending=(data.messages||[]).filter(m=>m.Status==='pending_approval');
+    if(pending.length===0){el.innerHTML='<div class="lead-row"><div class="lead-info"><div class="lead-name">No messages pending approval.</div></div></div>';return;}
+    el.innerHTML=pending.map(m=>`
+      <div class="lead-row">
+        <div class="lead-info">
+          <div class="lead-name">To: ${m['Customer Name']||m.Phone||'Customer'}</div>
+          <div class="lead-meta">${m.Body||'[draft]'}</div>
+        </div>
+        <div class="actions">
+          <span class="lead-badge badge-pending">pending</span>
+          <button class="btn btn-primary" onclick="approveMessage('${m.id}')">Send</button>
+          <button class="btn btn-danger" onclick="rejectMessage('${m.id}')">Skip</button>
+        </div>
+      </div>
+    `).join('');
+  }catch(e){console.error(e);}
+}
+
+async function approveMessage(id){
+  await fetch('/api/messages/'+id+'/approve',{method:'POST'});
+  loadMessages();
+}
+async function rejectMessage(id){
+  await fetch('/api/messages/'+id+'/reject',{method:'POST'});
+  loadMessages();
+}
+
+async function loadEstimates(){
+  try{
+    const res=await fetch('/api/estimates');
+    const data=await res.json();
+    const el=document.getElementById('estimates-list');
+    if(!data.estimates||data.estimates.length===0){el.innerHTML='<div class="lead-row"><div class="lead-info"><div class="lead-name">No pending estimates.</div></div></div>';return;}
+    el.innerHTML=data.estimates.map(e=>`
+      <div class="lead-row">
+        <div class="lead-info">
+          <div class="lead-name">${e['Customer Name']||'Customer'} — $${e.Amount||0}</div>
+          <div class="lead-meta">${e.ProjectType||'project'} • Sent ${e.SentAt?new Date(e.SentAt).toLocaleDateString():'unknown'}</div>
+        </div>
+        <div class="actions">
+          <span class="lead-badge badge-followup">follow-up</span>
+          <button class="btn btn-outline">View</button>
+        </div>
+      </div>
+    `).join('');
+  }catch(e){console.error(e);}
+}
+
+async function loadBrief(){
+  try{
+    const res=await fetch('/api/briefs/latest');
+    const data=await res.json();
+    document.getElementById('brief-content').textContent=JSON.stringify(data.brief,null,2);
+  }catch(e){document.getElementById('brief-content').textContent='Brief not generated yet. Check back tomorrow at 7 AM.';}
+}
+
+async function loadDashboard(){
+  try{
+    const [leadsRes,estRes]=await Promise.all([fetch('/api/leads'),fetch('/api/estimates')]);
+    const leads=await leadsRes.json();
+    const est=await estRes.json();
+    const newToday=(leads.leads||[]).filter(l=>l.Status==='new').length;
+    const recovered=(leads.leads||[]).filter(l=>l.Source==='missed_call').length;
+    const pendingEst=(est.estimates||[]).length;
+    const risk=(est.estimates||[]).reduce((s,e)=>s+(e.Amount||0),0);
+    document.getElementById('stat-new').textContent=newToday;
+    document.getElementById('stat-calls').textContent=recovered;
+    document.getElementById('stat-estimates').textContent=pendingEst;
+    document.getElementById('stat-risk').textContent=risk.toLocaleString();
+    const actions=[];
+    if(recovered) actions.push(`📞 ${recovered} missed call(s) recovered — review and follow up`);
+    if(newToday) actions.push(`🎯 ${newToday} new lead(s) need qualification`);
+    if(pendingEst) actions.push(`💰 ${pendingEst} estimate(s) pending follow-up ($${risk.toLocaleString()} at risk)`);
+    document.getElementById('action-items').innerHTML=actions.length?actions.map(a=>`<div class="brief-item">${a}</div>`).join(''):'<div class="brief-item">All caught up. Nice work.</div>';
+  }catch(e){console.error(e);}
+}
+
+function saveSettings(){alert('Settings saved (demo). Connect backend to persist.');}
+
+// Init
+loadDashboard();
+</script>
+</body>
+</html>

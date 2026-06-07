@@ -1,0 +1,97 @@
+{
+  "name": "Missed Call \u2192 Instant Text",
+  "trigger": {
+    "type": "webhook",
+    "source": "twilio",
+    "event": "call.no_answer"
+  },
+  "steps": [
+    {
+      "id": "1",
+      "action": "receive_webhook",
+      "input": [
+        "caller_number",
+        "timestamp",
+        "call_duration",
+        "voicemail_url"
+      ]
+    },
+    {
+      "id": "2",
+      "action": "lookup_customer",
+      "source": "airtable",
+      "table": "customers",
+      "match": "phone"
+    },
+    {
+      "id": "3",
+      "action": "branch",
+      "condition": "customer_exists",
+      "then": "4a",
+      "else": "4b"
+    },
+    {
+      "id": "4a",
+      "action": "draft_personalized_text",
+      "template": "missed_call_existing_customer",
+      "inputs": [
+        "customer_name",
+        "last_service",
+        "business_name"
+      ]
+    },
+    {
+      "id": "4b",
+      "action": "draft_qualification_text",
+      "template": "missed_call_new_lead",
+      "inputs": [
+        "business_name",
+        "industry"
+      ]
+    },
+    {
+      "id": "5",
+      "action": "owner_approval",
+      "method": "dashboard_queue",
+      "timeout_minutes": 15,
+      "auto_send_urgency": "emergency"
+    },
+    {
+      "id": "6",
+      "action": "send_sms",
+      "provider": "twilio",
+      "from": "{{business_twilio_number}}",
+      "to": "{{caller_number}}"
+    },
+    {
+      "id": "7",
+      "action": "save_lead",
+      "destination": "airtable",
+      "table": "leads",
+      "fields": [
+        "phone",
+        "source",
+        "timestamp",
+        "qualification_status",
+        "urgency"
+      ]
+    },
+    {
+      "id": "8",
+      "action": "notify_owner",
+      "method": "dashboard+text",
+      "message": "\ud83d\udd04 Missed call recovered: {{caller_number}} \u2014 text sent. Lead score: {{score}}/10."
+    },
+    {
+      "id": "9",
+      "action": "schedule_follow_up",
+      "delay": "2_hours",
+      "template": "no_reply_nudge",
+      "condition": "no_customer_reply"
+    }
+  ],
+  "fallback": {
+    "on_error": "notify_owner",
+    "message": "\u26a0\ufe0f Missed call workflow failed for {{caller_number}}. Please call back manually."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "name": "New Lead Intake & Qualification",
+  "triggers": [
+    {
+      "type": "webhook",
+      "source": "website_form"
+    },
+    {
+      "type": "webhook",
+      "source": "facebook_lead_ads"
+    },
+    {
+      "type": "webhook",
+      "source": "google_ads"
+    },
+    {
+      "type": "email_parser",
+      "source": "gmail",
+      "filter": "new inquiry"
+    }
+  ],
+  "steps": [
+    {
+      "id": "1",
+      "action": "receive_lead",
+      "fields": [
+        "name",
+        "phone",
+        "email",
+        "service_requested",
+        "message",
+        "source"
+      ]
+    },
+    {
+      "id": "2",
+      "action": "deduplicate",
+      "check": [
+        "phone",
+        "email"
+      ],
+      "window_hours": 24
+    },
+    {
+      "id": "3",
+      "action": "qualify",
+      "agent": "lead-qualification",
+      "industry": "{{business_industry}}",
+      "outputs": [
+        "qualification_score",
+        "urgency",
+        "key_details"
+      ]
+    },
+    {
+      "id": "4",
+      "action": "draft_reply",
+      "template": "lead_qualification_reply",
+      "personalize": true
+    },
+    {
+      "id": "5",
+      "action": "owner_approval",
+      "method": "auto_send_if_score_above",
+      "threshold": 8,
+      "else": "dashboard_queue"
+    },
+    {
+      "id": "6",
+      "action": "send_message",
+      "channel": "{{customer_preferred_contact}}",
+      "fallback": "sms"
+    },
+    {
+      "id": "7",
+      "action": "save_lead",
+      "table": "leads",
+      "status": "qualified"
+    },
+    {
+      "id": "8",
+      "action": "notify_owner",
+      "message": "\ud83c\udfaf New lead qualified: {{name}} \u2014 Score {{score}}/10 \u2014 {{urgency}}"
+    },
+    {
+      "id": "9",
+      "action": "calendar_reminder",
+      "if_urgency": "emergency",
+      "notify": "owner_immediately",
+      "message": "\ud83d\udea8 Emergency lead: {{name}} {{phone}} \u2014 needs callback NOW"
+    }
+  ]
+}
