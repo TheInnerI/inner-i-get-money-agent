@@ -54,3 +54,6 @@ The business owner pays to get more booked jobs — not to "have AI."
 - Setup fee collected upfront
 - No contracts — cancel anytime
 - Annual prepay: 2 months free
+
+
+#inneri #inneri76 #get-money-agent #revenue-recovery

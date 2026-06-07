@@ -1,5 +1,8 @@
 const OpenAI = require('openai');
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const apiKey = process.env.OPENAI_API_KEY;
+const openai = (apiKey && apiKey !== 'sk-***' && apiKey !== 'sk-...')
+  ? new OpenAI({ apiKey })
+  : null;
 
 const SYSTEM_PROMPT = `You are the Inner I Get Money Agent — a revenue recovery AI for local service businesses.
 Your job: turn missed opportunities into booked jobs.

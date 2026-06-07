@@ -3,7 +3,8 @@ const openai = require('./openai');
 const twilio = require('twilio');
 
 const TWILIO_SID = process.env.TWILIO_ACCOUNT_SID;
-const TWILIO_TOKEN=proces...onst TWILIO_NUMBER = process.env.TWILIO_PHONE_NUMBER;
+const TWILIO_TOKEN = process.env.TWILIO_AUTH_TOKEN;
+const TWILIO_NUMBER = process.env.TWILIO_PHONE_NUMBER;
 const twilioClient = twilio(TWILIO_SID, TWILIO_TOKEN);
 
 async function processEstimateFollowUps() {

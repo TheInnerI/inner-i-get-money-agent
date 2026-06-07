@@ -1,5 +1,10 @@
 const Airtable = require('airtable');
-const base = new Airtable({ apiKey: process.env.AIRTABLE_API_KEY }).base(process.env.AIRTABLE_BASE_ID || 'appXXXXXXXXXXXXXX');
+const apiKey = process.env.AIRTABLE_API_KEY;
+const baseId = process.env.AIRTABLE_BASE_ID;
+const isPlaceholder = !apiKey || apiKey.includes('***') || apiKey === 'pat...' || apiKey.length < 10;
+const base = (!isPlaceholder && baseId)
+  ? new Airtable({ apiKey }).base(baseId)
+  : null;
 
 const TABLES = {
   businesses: 'businesses',
@@ -11,18 +16,21 @@ const TABLES = {
   dailyBriefs: 'daily_briefs'
 };
 
-// Generic helpers
+// All helpers with graceful mock fallback when no Airtable creds
 async function createRecord(table, fields) {
+  if (!base) { console.warn('[AIRTABLE] Mock createRecord', table, fields); return { id: 'recMock' + Date.now(), fields }; }
   const rec = await base(TABLES[table]).create([{ fields }]);
   return rec[0];
 }
 
 async function updateRecord(table, id, fields) {
+  if (!base) { console.warn('[AIRTABLE] Mock updateRecord', table, id); return { id, fields }; }
   const rec = await base(TABLES[table]).update([{ id, fields }]);
   return rec[0];
 }
 
 async function findRecords(table, filterFormula, maxRecords = 100) {
+  if (!base) { console.warn('[AIRTABLE] Mock findRecords', table); return []; }
   const records = [];
   await base(TABLES[table]).select({ filterByFormula: filterFormula, maxRecords }).eachPage(
     (pageRecords, fetchNextPage) => { records.push(...pageRecords); fetchNextPage(); }

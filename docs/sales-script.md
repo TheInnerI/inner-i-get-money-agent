@@ -25,3 +25,6 @@ Body: Most [industry] owners guess. The real number is usually 3–5. I’ll sho
 ### Email 3 (Day 7)
 Subject: One slot left this week
 Body: I’m onboarding 2 [industry] businesses this week. One spot is still open. 15-min audit, no pitch. Want it?
+
+
+#inneri #inneri76 #get-money-agent #revenue-recovery
